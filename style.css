@@ -1,0 +1,326 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, 'Segoe UI', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+}
+
+body {
+    background: linear-gradient(145deg, #e9eff7 0%, #d9e2ef 100%);
+    padding: 2rem 1.5rem;
+    min-height: 100vh;
+}
+
+/* главный контейнер */
+.app-container {
+    max-width: 1600px;
+    margin: 0 auto;
+    background: rgba(255,255,255,0.35);
+    backdrop-filter: blur(2px);
+    border-radius: 2rem;
+    padding: 1.8rem 1.8rem 2.2rem;
+    box-shadow: 0 20px 35px -12px rgba(0,0,0,0.2);
+}
+
+/* шапка */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid rgba(46, 87, 120, 0.25);
+    padding-bottom: 0.75rem;
+}
+h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #1e3c4c, #2b5c74);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    letter-spacing: -0.3px;
+}
+.badge-desc {
+    background: #ffffffcc;
+    backdrop-filter: blur(4px);
+    padding: 0.4rem 1rem;
+    border-radius: 60px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #1a4a5f;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.description {
+    background: #fef9e8;
+    border-left: 8px solid #f5b042;
+    padding: 0.9rem 1.4rem;
+    border-radius: 1.5rem;
+    margin: 1.2rem 0 1.8rem 0;
+    font-weight: 500;
+    color: #2c3e2f;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+.description p {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+/* форма создания задачи */
+.task-form {
+    background: white;
+    border-radius: 2rem;
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: flex-end;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+}
+.form-group {
+    flex: 2;
+    min-width: 180px;
+}
+.form-group label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #2c6e8f;
+    margin-bottom: 0.3rem;
+}
+.task-form input, .task-form select {
+    width: 100%;
+    padding: 0.7rem 1rem;
+    border-radius: 1.2rem;
+    border: 1px solid #cbdde6;
+    background: #fefefe;
+    font-size: 0.95rem;
+    transition: 0.2s;
+}
+.task-form input:focus, .task-form select:focus {
+    outline: none;
+    border-color: #3b8db0;
+    box-shadow: 0 0 0 2px #3b8db055;
+}
+.btn-primary {
+    background: #2c6e8f;
+    border: none;
+    color: white;
+    font-weight: bold;
+    padding: 0.7rem 1.6rem;
+    border-radius: 2rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: 0.2s;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.btn-primary:hover {
+    background: #1d556f;
+    transform: scale(0.97);
+}
+
+/* панель фильтрации + счетчик */
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 1.8rem;
+    gap: 1rem;
+}
+.filter-group {
+    background: #ffffffee;
+    border-radius: 3rem;
+    padding: 0.3rem 0.3rem 0.3rem 1rem;
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+.filter-group span {
+    font-weight: 500;
+    color: #1e4d64;
+}
+.filter-btn {
+    background: transparent;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 2rem;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.1s;
+    color: #2c5a6e;
+}
+.filter-btn.active {
+    background: #2c6e8f;
+    color: white;
+    box-shadow: 0 2px 8px rgba(44,110,143,0.3);
+}
+.task-counter {
+    background: #1e2f38;
+    color: white;
+    padding: 0.5rem 1.2rem;
+    border-radius: 2rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    box-shadow: inset 0 1px 2px #ffffff30, 0 2px 5px #00000020;
+}
+
+/* доска с колонками (4+ колонок) */
+.board {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.3rem;
+    margin: 0 0 1.8rem 0;
+}
+@media (max-width: 900px) {
+    .board {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    body { padding: 1rem; }
+}
+@media (max-width: 550px) {
+    .board {
+        grid-template-columns: 1fr;
+    }
+}
+
+.column {
+    background: rgba(248, 251, 254, 0.85);
+    backdrop-filter: blur(4px);
+    border-radius: 1.8rem;
+    padding: 1rem 0.9rem 1rem 0.9rem;
+    box-shadow: 0 8px 14px rgba(0,0,0,0.08);
+    transition: all 0.1s ease;
+    border: 1px solid #ffffffaa;
+}
+.column.drag-over {
+    background: #c9e9ffcc;
+    border: 2px dashed #2c6e8f;
+    transform: scale(0.99);
+}
+.column-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #bdd3e2;
+}
+.column-title {
+    font-weight: 800;
+    font-size: 1.25rem;
+    background: #ffffffc9;
+    padding: 0.2rem 1rem;
+    border-radius: 40px;
+    color: #1c4e66;
+}
+.task-count-badge {
+    background: #1e4b60;
+    color: white;
+    border-radius: 40px;
+    padding: 0.2rem 0.7rem;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+.tasks-list {
+    min-height: 380px;
+    max-height: 65vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    padding: 0.2rem;
+}
+/* карточка задачи */
+.task-card {
+    background: white;
+    border-radius: 1.2rem;
+    padding: 0.9rem 1rem;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    cursor: grab;
+    transition: 0.1s linear;
+    border-left: 6px solid;
+    position: relative;
+    user-select: none;
+}
+.task-card.dragging {
+    opacity: 0.4;
+    cursor: grabbing;
+}
+.task-card:active {
+    cursor: grabbing;
+}
+.task-title {
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    word-break: break-word;
+    padding-right: 1.5rem;
+}
+.task-desc {
+    font-size: 0.8rem;
+    color: #4b5f6b;
+    margin: 0.2rem 0 0.6rem 0;
+    word-break: break-word;
+}
+.card-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.6rem;
+    margin-top: 0.4rem;
+}
+.edit-btn, .delete-btn {
+    background: none;
+    border: none;
+    font-size: 0.8rem;
+    cursor: pointer;
+    padding: 0.2rem 0.5rem;
+    border-radius: 2rem;
+    transition: 0.1s;
+    font-weight: 500;
+}
+.edit-btn {
+    color: #2c6e8f;
+}
+.edit-btn:hover {
+    background: #e2f0f7;
+}
+.delete-btn {
+    color: #c25d5d;
+}
+.delete-btn:hover {
+    background: #ffe6e6;
+}
+/* уведомления */
+.notification-area {
+    background: #1e2f38dd;
+    backdrop-filter: blur(12px);
+    color: #f1f9ff;
+    padding: 0.7rem 1.2rem;
+    border-radius: 40px;
+    font-size: 0.85rem;
+    text-align: center;
+    transition: 0.2s;
+    font-weight: 500;
+    margin-top: 0.8rem;
+}
+.footer-message {
+    font-size: 0.75rem;
+    text-align: center;
+    color: #2c5a6e;
+    margin-top: 1rem;
+}
+.empty-msg {
+    text-align: center;
+    color: #7f9aa8;
+    font-size: 0.85rem;
+    padding: 1.5rem 0;
+    font-style: italic;
+}

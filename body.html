@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Умная доска задач</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-container">
+    <div class="header">
+        <h1>Планируй.Всё</h1>
+        <div class="badge-desc">умная доска</div>
+    </div>
+    <div class="description">
+        <p>Управляй учебой, проектами, домашкой и личными целями. Перетаскивай карточки, меняй статусы, редактируй — доска сохранит всё в памяти браузера.</p>
+    </div>
+
+    <!-- форма добавления -->
+    <div class="task-form">
+        <div class="form-group">
+            <label>Название задачи</label>
+            <input type="text" id="taskTitle" placeholder="Например: Сдать курсовую" autocomplete="off">
+        </div>
+        <div class="form-group">
+            <label>Описание (необязательно)</label>
+            <input type="text" id="taskDesc" placeholder="краткое описание ...">
+        </div>
+        <div class="form-group">
+            <label>Исходный статус</label>
+            <select id="taskStatus">
+                <option value="todo">Нужно сделать</option>
+                <option value="inprogress">В процессе</option>
+                <option value="review">На проверке</option>
+                <option value="done">Готово</option>
+            </select>
+        </div>
+        <button class="btn-primary" id="addTaskBtn">Добавить задачу</button>
+    </div>
+
+    <!-- панель фильтрации + счётчик -->
+    <div class="toolbar">
+        <div class="filter-group">
+            <span>Фильтр по статусу:</span>
+            <button data-filter="all" class="filter-btn active">Все</button>
+            <button data-filter="todo" class="filter-btn">Нужно сделать</button>
+            <button data-filter="inprogress" class="filter-btn">В процессе</button>
+            <button data-filter="review" class="filter-btn">На проверке</button>
+            <button data-filter="done" class="filter-btn">Готово</button>
+        </div>
+        <div class="task-counter" id="globalCounter">Всего задач: 0</div>
+    </div>
+
+    <!-- доска с 4 колонками -->
+    <div class="board" id="board">
+        <!-- колонка 1: todo -->
+        <div class="column" data-status="todo" id="col-todo">
+            <div class="column-header"><span class="column-title">Нужно сделать</span><span class="task-count-badge" id="count-todo">0</span></div>
+            <div class="tasks-list" id="tasks-todo"></div>
+        </div>
+        <!-- колонка 2: inprogress -->
+        <div class="column" data-status="inprogress" id="col-inprogress">
+            <div class="column-header"><span class="column-title">В процессе</span><span class="task-count-badge" id="count-inprogress">0</span></div>
+            <div class="tasks-list" id="tasks-inprogress"></div>
+        </div>
+        <!-- колонка 3: review -->
+        <div class="column" data-status="review" id="col-review">
+            <div class="column-header"><span class="column-title">На проверке</span><span class="task-count-badge" id="count-review">0</span></div>
+            <div class="tasks-list" id="tasks-review"></div>
+        </div>
+        <!-- колонка 4: done -->
+        <div class="column" data-status="done" id="col-done">
+            <div class="column-header"><span class="column-title">Готово</span><span class="task-count-badge" id="count-done">0</span></div>
+            <div class="tasks-list" id="tasks-done"></div>
+        </div>
+    </div>
+
+    <div class="notification-area" id="notificationMsg">Перетаскивай задачи между колонками, все изменения сохранятся автоматически.</div>
+    <div class="footer-message">Данные сохраняются в localStorage. Редактируй, удаляй, планируй этапы и личные дела!</div>
+</div>
+
+<script src="work5.js"></script>
+</body>
+</html>
